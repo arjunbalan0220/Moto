@@ -1,0 +1,95 @@
+
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Brands</title>
+    <style>
+        body{
+            background-Image: url({% static 'images/blk23.jpg' %});
+            
+        }
+        button{
+            border:none;
+            background:white;
+            color: black;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 12px;
+            margin: 3px 2px;
+            cursor: pointer;
+            border-radius: 14px; /* Rounded corners */
+            transition: background-color 0.3s ease;
+            width: 150%;
+            height: 40px;
+        }
+        img {
+            width: 100px;
+            height: 100px; /* Fixed the colon to semicolon */
+        }
+        input{
+            background:transparent;
+            border: 2px solid rgba(255,255,255,0.2);
+            width: 150%;
+            height: 40px;
+            border-radius: 40px;
+            font-size: 12px;
+            color: white;
+            text-align: center;
+        }
+        textarea{
+            background:transparent;
+            border: 2px solid rgba(255,255,255,0.2);
+            width: 150%;
+            height: 60px;
+            border-radius: 40px;
+            font-size: 12px;
+            color:white;
+            text-align: center;
+        }
+        h3 {
+            color: black;
+            font-family: serif;
+        }
+        h1{
+            margin-top:200px;
+            margin-left:550px;
+        }
+        table{
+            margin-left:530px;
+            background: none;
+        }
+        td {
+            text-align: center;
+            
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+        tr{
+            height: 40px;
+        }
+    </style>
+    
+</head>
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+        <h1>Contact Us</h1>
+        <table>
+        <tr><td><input type="text" id="uname" name="uname" placeholder="Your Name" required></td></tr>
+        <tr><td><input type="email" id="email" name="email" placeholder="Your Email" required></td></tr>
+        <tr><td><textarea id="message" name="message" placeholder="Your Message" required></textarea></td></tr>
+        <tr><td><button onclick="sendMessage()">Send Message</button></td></tr>
+        </table>
+
+    </form>
+</body>
+</html>
+
+
+{% endblock %}

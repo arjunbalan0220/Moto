@@ -1,0 +1,106 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="{% static 'css/templatemo-edu-meeting.css' %}">
+    <style>
+        h1 {
+            margin-left: 20px;
+            font-family: helvetica;
+            color: white;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: blue;
+            margin: 0;
+            padding: 0;
+            margin-top: 5px;
+        }
+
+        .form-container {
+            background:transparent;
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 20px;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            margin: auto;
+        }
+
+        h2 {
+            color: white;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        label {
+            color: white;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        textarea,
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        
+        }
+        .errors ul {
+            color: red;
+            list-style-type: none;
+        }
+    </style>
+
+</head>
+<body>
+    <section class="our-facts">
+        <div class="form-container">
+            <h2>Sell Your Bike</h2>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.as_p }}  <!-- Render the form fields -->
+                
+                <!-- Display form errors here -->
+                {% if form.errors %}
+                    <div class="errors">
+                        <ul>
+                            {% for field, errors in form.errors.items %}
+                                <li><strong>{{ field }}:</strong> 
+                                    {% for error in errors %}
+                                        <p>{{ error }}</p>
+                                    {% endfor %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+
+                <button type="submit">Add Bike</button>
+            </form>
+        </div>
+    </section>
+</body>
+</html>
+

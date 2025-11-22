@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+<html>
+<head>
+    <style>
+        img{
+            width:300px;
+            height:300px:
+            
+        }
+        h3{
+            color:white;
+            font-family:serif;
+            
+        }
+        td{
+            text-align:center;
+            padding-top:20px;
+            padding-bottom:20px;
+        }
+    </style>
+</head>
+<body>
+<form action="" method="post" >
+{% csrf_token %}
+<p style= "margin-top:140px"></p>
+
+<section class="our-courses" id="courses">
+    
+          <div class="section-heading">
+            <h2>Bikes with Different Prize range</h2>
+          </div>
+          <table style=" width: 70%;border-collapse: collapse;margin-left:5%;margin-top:70px">
+    
+            <tr>
+                <td><a href="{% url 'prange1' %}"><img src="{% static 'images/olas1.png' %}" alt=""><h3>Below 1 Lakh</h3></a></td>
+                <td><a href="{% url 'prange2' %}"><img src="{% static 'images/unicornblack.png' %}" alt=""><h3>Between 1-2 Lakh</h3></a></td>
+                <td><a href="{% url 'prange3' %}"><img src="{% static 'images/mt15v2racingblue.png' %}" alt=""><h3>Between 2-3 Lakh</h3></a></td>
+                <td><a href="{% url 'prange4' %}"><img src="{% static 'images/himalayan450hanleblack.png' %}" alt=""><h3>Above 3 Lakh</h3></a></td>
+            </tr>
+          </table>
+        
+  </section>
+
+</body>
+</html>
+{% endblock %}

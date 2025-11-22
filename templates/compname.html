@@ -1,0 +1,56 @@
+
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Brands</title>
+    <style>
+        body{
+            background-Image: url({% static 'images/blk23.jpg' %});
+        }
+        button{
+            border:none;
+            background:white;
+        }
+        img {
+            width: 100px;
+            height: 100px; /* Fixed the colon to semicolon */
+        }
+        h3 {
+            color: black;
+            font-family: serif;
+        }
+        td {
+            text-align: center;
+            background-color: white;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+        <h1 style="margin-top: 190px; text-align: center; font-family: Arial Black;">Vehicle Brands...</h1>
+
+        <table style="width: 70%; border-collapse: collapse; margin-left: 15%; margin-top: 100px;">
+            <tr>
+                <td><a href="{% url 'royal' %}"><img src="{% static 'images/relogo.jpg' %}" alt="Royal Enfield"><h3>Royal Enfield</h3></a></td>
+                <td><a href="{% url 'hero' %}"><img src="{% static 'images/Herologo.png' %}" alt="Hero"><h3>Hero</h3></a></td>
+                <td><a href="{% url 'honda' %}"><img src="{% static 'images/hondalogo.png' %}" alt="Honda"><h3>Honda</h3></a></td>
+            </tr>
+            <tr>
+                <td><a href="{% url 'tvs' %}"><img src="{% static 'images/TVSlogo.png' %}" alt="TVS"><h3>TVS</h3></a></td>
+                <td><a href="{% url 'yamaha' %}"><img src="{% static 'images/yamahalogo.png' %}" alt="Yamaha"><h3>Yamaha</h3></a></td>
+                <td><a href="{% url 'ola' %}"><img src="{% static 'images/olalogo.jpg' %}" alt="OLA"><h3>OLA</h3></a></td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>
+
+
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends 'base2.html' %}
+{% block content %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Bike View</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            
+            background-Image: url({% static 'images/blkabstrt.jpg' %});
+            background-repeat: no-repeat;
+            background-size: cover;
+            font-family: Arial, sans-serif;
+            background-color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            margin: 0;
+        }
+        
+        .spec-table {
+            margin-top:250px;
+            width: 500px;
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .spec-row:last-child {
+            border-bottom: none;
+        }
+        
+        .spec-title {
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .spec-value {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .spec-note {
+            font-size: 0.9em;
+            color: #777;
+            padding: 8px 16px;
+        }
+        
+        .highlight {
+            color: #009688;
+            font-weight: bold;
+        }
+        
+    </style>
+</head>
+<body>
+
+  
+    <form action="" method="post">
+    {% csrf_token %}  
+    {% for r in bkview %}
+    
+        <div class="spec-table">
+            <div class="spec-row">
+                
+                <div class><img src="{{r.image.url}}" width="230" height="200"></div>
+            </div>
+            <div class="spec-row">
+                <div class="spec-title">Name</div>
+                <div class="spec-value">{{r.vname}}</div>
+            </div>
+            <div class="spec-row">
+                <div class="spec-title">Company Name</div>
+                <div class="spec-value">{{r.compname}}</div>
+            </div>
+            <div class="spec-row">
+                <div class="spec-title">Price</div>
+                <div class="spec-value">{{r.prize}}/-</div>
+            </div>
+            <div class="spec-row">
+                <div class="spec-title">Engine Capacity</div>
+                <div class="spec-value">{{r.EngineCapacity}}</div>
+            </div>
+            <div class="spec-row">
+                <div class="spec-title">Mileage - ARAI</div>
+                <div class="spec-value">{{r.mileage}}</div>
+            </div>
+            <div class="spec-row">
+                <div class="spec-title">Fuel Tank Capacity</div>
+                <div class="spec-value">{{r.ftcapacity}}</div>
+            </div>
+            <div class="spec-row">
+                <div class="spec-title">Fuel</div>
+                <div class="spec-value">{{r.fuel}}</div>
+            </div>
+            <div class="spec-row">
+                <div class="spec-title">Torque</div>
+                <div class="spec-value">{{r.torque}}</div>
+            </div>
+            
+            
+            <div class="spec-row">
+                <div class="spec-title">Max Power</div>
+                <div class="spec-value">{{r.power}}</div>
+            </div>
+            
+        </div>
+    {% endfor %}
+    </form>
+</body>
+</html>
+{% endblock %}

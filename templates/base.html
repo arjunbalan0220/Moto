@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="TemplateMo">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+
+    <title>MOTOSPEC</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" href="{% static 'css/fontawesome.css' %}">
+    <link rel="stylesheet" href="{% static 'css/templatemo-edu-meeting.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.css' %}">
+    <link rel="stylesheet" href="{% static 'css/lightbox.css' %}">
+<!--
+
+TemplateMo 569 Edu Meeting
+
+https://templatemo.com/tm-569-edu-meeting
+
+-->
+  <style>
+    body{
+      background:black;
+      font-family:Arial,sans-serif;
+      
+    }
+    table{
+      padding-top: 400px;
+    }
+  </style>
+  </head>
+
+<body>
+  <form action="" method="post" >
+  {% csrf_token %}
+  <div class="section.apply-now">
+  <!-- Sub Header -->
+  <div class="sub-header">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 col-sm-8">
+          
+        </div>
+        <div class="col-lg-4 col-sm-4">
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+    
+  <!-- ***** Header Area Start ***** -->
+  <header class="header-area header-sticky">
+      <div class="container">
+          <div class="row">
+              <div class="col-12">
+                  <nav class="main-nav">
+                      <!-- ***** Logo Start ***** -->
+                      <a href="{% url 'Home' %}" class="logo">
+                          MOTOSPEC
+                      </a>
+                      <!-- ***** Logo End ***** -->
+                      <!-- ***** Menu Start ***** -->
+                      <ul class="nav">
+                        <li class="scroll-to-section"><a href="{% url 'Home' %}" class="active">Home</a></li>
+                        <li><a href="{% url 'register' %}">REGISTER</a></li>
+                        <li class="scroll-to-section"><a href="{% url 'signin' %}">LOGIN</a></li> 
+                        <li class="has-sub">
+                            <a href="javascript:void(0)">BIKES</a>
+                            <ul class="sub-menu">
+                                <li><a href="{% url 'gear' %}">GEAR</a></li>
+                                <li><a href="{% url 'gearless' %}">GEARLESS</a></li>
+                            </ul>
+                        </li>
+                        <li class="scroll-to-section"><a href="{% url 'sell' %}">Sell Bikes</a></li> 
+                        
+                        <li class="scroll-to-section"><a href="{% url 'buy' %}">Buy Bikes</a></li>
+                      </ul>        
+                      <a class='menu-trigger'>
+                          <span>Menu</span>
+                      </a>
+                      <!-- ***** Menu End ***** -->
+                  </nav>
+              </div>
+          </div>
+      </div>
+  </header>
+  
+
+  {% block content %}
+  {% endblock %}
+    <section>
+        <div class="footer">
+            <p>Copyright © 2022 Edu Meeting Co., Ltd. All Rights Reserved. </p>
+        </div>
+    </section>
+
+  </div>  
+ 
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+<style>
+    h2 {
+        color: #180764;
+        font-family: Helvetica, sans-serif;
+    }
+    table {
+        margin: 120px auto; /* Center the table */
+        border-collapse: collapse; /* Collapse borders */
+    }
+    td {
+        background-color: white;
+        padding: 10px; /* Added padding for better spacing */
+        border: 1px solid #ccc; /* Added border for better visibility */
+    }
+    p {
+        font-family: Copperplate, serif;
+        font-size: 18px;
+    }
+    button {
+        background-color: #180764; 
+        border: none;
+        color: white;
+        padding: 15px 32px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 12px;
+        margin: 3px 2px;
+        cursor: pointer;
+        border-radius: 14px; /* Rounded corners */
+        transition: background-color 0.3s ease;
+    }
+    button:hover {
+        background-color: #5dade2; 
+    }
+</style>
+<form action="" method="post" enctype="multipart/form-data">
+{% csrf_token %}
+<section class="our-courses" id="courses">
+    <table width="700">
+        {% for r in bkview %}
+            {% if r.compname == request.POST.name %} 
+                <tr>
+                    <td><img src="{{ r.image.url }}" width="200" height="200" alt="{{ r.vname }}"></td>
+                    <td>
+                        <h2>{{ r.vname }}</h2>
+                        <p>Prize: {{ r.prize }} /-</p>
+                        <button>More info..</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2"><hr></td> 
+                </tr>
+            {% endif %}
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

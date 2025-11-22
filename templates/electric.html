@@ -1,0 +1,75 @@
+
+{% load static %}
+<html>
+    <head>
+        <style>
+        body{
+            background-color: black;
+            background-Image: url({% static 'images/blkab37.jpg' %});
+        }
+        h2{
+            color:#180764;
+            font-family:helvetica;
+        }
+        table{
+            border-collapse: collapse;
+            border: none;
+            align:center;
+            margin-top:120px;
+            
+        }
+        td{
+            background-color:white;
+        }
+        p{
+            font-family:Copperplate;
+            font-size: 18px;
+        }
+
+        button {
+            background-color: #180764; 
+            border: none;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 12px;
+            margin: 3px 2px;
+            cursor: pointer;
+            border-radius: 14px; /* Rounded corners */
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+             background-color: #5dade2; 
+        }
+        </style>
+    </head>
+<body>    
+<center>
+<section class="our-courses" id="courses">
+<form action="{% url 'viewbike' %}" method="post">
+<table border= 1 width=700>
+    {% csrf_token %} 
+    {% for r in bkview %}
+        {% if r.fuel == 'Electric'%}
+    
+            <tr>
+        
+                <td><img src="{{r.image.url}}" width="230" height="200"></td>
+                <td><h2>{{r.vname}}</h2><br><p>Prize :{{r.prize}}/-</p><br><button type="submit" name="nam" value="{{ r.id }}">More info..</button></td>
+            </tr>
+    
+            <tr>
+               <td><hr></td><td><hr></td>
+            </tr>
+        {% endif %}
+    {% endfor %}
+    
+</table>
+</form>
+</section>
+</center>
+</body>
+</html>

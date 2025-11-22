@@ -1,0 +1,102 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="{% static 'css/templatemo-edu-meeting.css' %}">
+
+    <style>
+        h3{
+            color:black;
+            font-family:helvetica;
+        }
+        table{
+            align:center;
+            margin-top:80px;
+            border: solid black;
+            width: 700px;
+            background-color: #fff;
+            border: solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-family: Arial, sans-serif;
+            border-collapse: collapse;
+            margin: 20px 0;
+            
+        }
+        td{
+            background-color:white;
+            height:50px;
+            width:50px;
+            border:none;
+           
+            padding: 10px;
+            text-align: left;
+            color: #555;
+        }
+        p{
+            font-family:Copperplate;
+            font-size: 18px;
+        }
+
+        button {
+            background-color: #180764; 
+            border: none;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 12px;
+            margin: 3px 2px;
+            cursor: pointer;
+            border-radius: 14px; /* Rounded corners */
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+             background-color: #5dade2; 
+        }
+        </style>
+</head>
+<body>
+    <form action="" method="post" >
+    {% csrf_token %}
+    <section class="our-facts">  
+        <center>
+            <h2>Buy Used Bikes</h2>
+        <table border= 1 width=700>
+    
+            {% for r in sbview %}
+                
+            
+                <tr>
+                
+                    <td><img src="{{r.image.url}}" width="200" height="200" alt="{{r.bikemodel}}"></td>
+                    <td><h3>{{r.bikemodel}}</h3><br><p>Prize :{{r.price}}/-</p><br>
+                        <p>Description :{{r.description}}</p><br>
+                        <p>Year of Manufacture : {{r.year}}</p><br></td>
+                </tr>
+                <tr><td><h3>Contact Seller</h3><br>
+                    <p>Call: {{r.phone}}</p><br>
+                    <p>Email: {{r.email}}</p></td>
+                    <td></td>
+                </tr>
+            
+                <tr>
+                    <td><hr></td><td><hr></td>
+                </tr>
+                
+            {% endfor %}
+            
+        </table>
+
+
+
+        </center>
+    </section>
+</form>
+</body>
+</html>

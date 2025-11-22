@@ -1,0 +1,74 @@
+
+{% load static %}
+<html>
+<head>
+<style>
+    body{
+        background-color: black;
+        background-Image: url({% static 'images/blkab37.jpg' %});
+    }
+    h2 {
+        color: #180764;
+        font-family: Helvetica, sans-serif;
+    }
+    table {
+        border-collapse: collapse;
+        border: none;
+        margin: 120px auto; /* Center the table */
+        border-collapse: collapse; /* Collapse borders */
+    }
+    td {
+        background-color: white;
+        padding: 10px; /* Added padding for better spacing */
+        border: 1px solid #ccc; /* Added border for better visibility */
+    }
+    p {
+        font-family: Copperplate, serif;
+        font-size: 18px;
+    }
+    button {
+        background-color: #180764; 
+        border: none;
+        color: white;
+        padding: 15px 32px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 12px;
+        margin: 3px 2px;
+        cursor: pointer;
+        border-radius: 14px; /* Rounded corners */
+        transition: background-color 0.3s ease;
+    }
+    button:hover {
+        background-color: #5dade2; 
+    }
+</style>
+</head>
+<body>   
+<center>
+<section class="our-courses" id="courses">
+<form action="{% url 'viewbike' %}" method="post">
+<table width="700">
+        {% csrf_token %}
+        {% for r in bkview %}
+            {% if r.compname == "Hero" %} 
+                <tr>
+                    <td><img src="{{ r.image.url }}" width="230" height="200" alt="{{ r.vname }}"></td>
+                    <td>
+                        <h2>{{ r.vname }}</h2>
+                        <p>Prize: {{ r.prize }} /-</p>
+                        <button type="submit" name="nam" value="{{ r.id }}">More info..</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2"><hr></td> 
+                </tr>
+            {% endif %}
+        {% endfor %}
+    </table>
+</form>
+</section>
+</center>
+</body>
+</html>

@@ -1,0 +1,79 @@
+
+{% load static %}
+<html>
+<head>
+    <script> document.addEventListener('DOMContentLoaded', function ()
+         {    
+            const checkboxes = document.querySelectorAll("input[type='checkbox']");
+            const limit = 3;
+            checkboxes.forEach(checkbox => {
+                        checkbox.addEventListener('change', function () {
+                                        const checkedBoxes = document.querySelectorAll("input[type='checkbox']:checked");
+                                                    if (checkedBoxes.length > limit) {
+                                                                        this.checked = false;
+                                                                        alert(`You can select up to ${limit} options only.`);
+                                                                            }       
+                                                                        });
+                                            });
+        });
+     </script>
+    <style>
+        h2{
+            margin-top:160px;
+            color:white;
+            font-family:helvetica;
+            margin-left:560px;
+        }
+        body{
+            background:black;
+            background-Image: url({% static 'images/blk23.jpg' %});
+        }
+        label{
+            color:white;
+        }
+        table{
+            background-Image:url({% static 'images/blk23.jpg' %});
+            background-size:cover;
+            margin-left:550px;
+        }
+        td{
+            background-Image:url({% static 'images/blk23.jpg' %});
+            background-size:cover;
+            text-align:right;
+        }
+        button {
+            background-color: #180764; 
+            border: none;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 12px;
+            margin: 3px 2px;
+            cursor: pointer;
+            border-radius: 14px; /* Rounded corners */
+            transition: background-color 0.3s ease;
+        }
+        
+    </style>
+</head>
+<body>
+
+<h2><u>Select Bikes</u></h2>
+<br>
+<form action="{% url 'compare' %}" method="get">
+{% csrf_token %}
+    {% for r in bkview %}
+        <table><tr><td>
+        <input type="checkbox" name="vname" value="{{ r.id }}">
+        <label>{{ r.vname }}</label></td></tr></table>
+        
+    {% endfor %}
+<br>
+<center><button type="submit">Compare Selected Products</button></center>
+</form>
+
+</body>
+</html>
+

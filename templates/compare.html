@@ -1,0 +1,120 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        table{
+            
+            align:center;
+            margin-top:40px;
+            border: solid black;
+            width: 1200px;
+            background-color: #fff;
+            border: solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-family: Arial, sans-serif;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+  
+          /* Alternating row colors for better readability */
+          table.tr:nth-child(odd) {
+            background-color: #f9f9f9;
+          }
+          
+          table.tr:nth-child(even) {
+            background-color: #fff;
+          }
+          
+          /* Hover effect for rows */
+          table.tr:hover {
+            background-color: #f1f1f1;
+            cursor: pointer;
+          }
+        
+        th{
+            border:1px solid black;
+            background-color: #f2f2f2;
+            padding: 10px;
+            text-align: left;
+            border-bottom: 2px solid #ddd;
+            font-weight: bold;
+            color: #333;
+        
+        }
+        td{
+            height:50px;
+            width:50px;
+            border:1px solid black;
+           
+            padding: 10px;
+            text-align: left;
+            color: #555;
+        }
+        tr{
+            border-bottom: 1px solid #ddd;
+        }
+        body{
+            background-Image: url({% static 'images/blkabstrt.jpg' %});
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        h1{
+            background-color: #1e1e1e;
+            padding: 20px;
+            text-align: center;
+        }
+        p{
+            color:white;
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bike Comparison</title>
+</head>
+<body>
+    
+    <h1>Bike Comparison</h1>
+    <center>
+    <table>
+        <thead>
+            <tr>
+                <th>Bike Name</th>
+                <th>Company Name</th>
+                <th>Engine Capacity</th>
+                <th>Mileage</th>
+                <th>Power</th>
+                <th>Torque</th>
+                <th>Tank Capacity</th>
+                <th>Price</th>
+                <th>Image</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in bkview %}
+            <tr>
+                <td>{{ r.vname }}</td>
+                <td>{{ r.compname }}</td>
+                <td>{{ r.EngineCapacity }}</td>
+                <td>{{ r.mileage }}</td>
+                <td>{{ r.power }}</td>
+                <td>{{ r.torque }}</td>
+                <td>{{ r.ftcapacity }}</td>
+                <td>${{ r.prize }}</td>
+                <td><img src="{{ r.image.url }}" alt="{{ r.vname }}" width="100"></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <br><br><br><br>
+<a href="{% url 'Home' %}"><p>Back to Home</p></a>
+</center>
+</body>
+</html>
